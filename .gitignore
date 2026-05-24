@@ -1,1 +1,4 @@
 .worktrees/
+
+.logbee/
+.venv/
