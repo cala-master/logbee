@@ -33,6 +33,7 @@ Out of scope:
 - Codex exposes at least one usable post-edit or post-tool hook surface for local execution.
 - Git is available in the target repository and remains the source of truth for file change counts.
 - Some hook payload fields may be absent. Missing fields must be stored as unavailable rather than fabricated.
+- Python execution and dependency management for this slice are standardized on `uv` (`uv sync`, `uv run ...`).
 - The first slice should prove end-to-end capture behavior, not finalize long-term storage or UI architecture.
 
 ## Done Definition
@@ -60,6 +61,8 @@ High-level flow:
 The preferred trigger is a post-edit hook where available. If Codex exposes multiple relevant hook surfaces, V1 should choose one concrete surface and document that choice explicitly.
 
 Each hook invocation creates a new capture event. The capture represents what git reports at that moment, not an attempt to reconstruct a full semantic edit history.
+
+Collector and verification commands should be executed through `uv run ...` to keep Python runtime behavior and dependency resolution consistent.
 
 ## Data Model
 
@@ -174,5 +177,6 @@ Keep the first slice small:
 - one minimal DuckDB schema for `captures` and `file_change_stats`
 - one extension classifier module or function
 - one manual verification note covering `.py`, `.json`, and `.md`
+- one `uv`-based developer workflow for install, run, and test commands
 
 This shape is local-first, easy to verify, and useful before broader event normalization exists.

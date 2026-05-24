@@ -10,6 +10,10 @@
 - Local-first is the default direction.
 - Documentation-first initialization happens before implementation.
 
+### 2026-05-24
+
+- Python dependency management and command execution standardize on `uv` for MVP implementation slices.
+
 ## Undecided
 
 ### Storage

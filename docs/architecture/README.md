@@ -7,6 +7,7 @@ Architecture is not finalized. This directory captures likely directions, decisi
 - Python collector + DuckDB + Streamlit
 - Python collector + DuckDB + terminal dashboard
 - Python collector + DuckDB + Grafana as a future option
+- Python workflow standardized on `uv` for dependency management and command execution
 - source-adapter-based collector for Claude Code and Codex
 - OpenTelemetry-based future option
 - Rust-based future option
@@ -24,3 +25,4 @@ This is a placeholder flow, not a final architecture.
 - Dependencies require justification.
 - Local-first is the default.
 - Source-specific assumptions must be documented.
+- Python runtime and tooling commands should default to `uv sync` and `uv run ...`.

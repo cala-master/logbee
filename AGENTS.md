@@ -37,6 +37,8 @@ Use the ideas, not large copied text.
 - Do not implement architecture before requirements are clarified.
 - Preserve docs as the source of truth for scope and terminology.
 - Do not introduce heavy dependencies without a decision-log entry.
+- Use `uv` as the default Python dependency manager and runner for this repository.
+- Run Python tools, scripts, and tests through `uv run ...` rather than calling `python`/`python3` directly.
 - Do not add MLflow, Grafana, LangSmith, OpenTelemetry, or Rust unless explicitly decided.
 - Do not add GitHub Copilot support unless scope changes explicitly.
 - Keep MVP local-first.
@@ -56,6 +58,7 @@ Use the ideas, not large copied text.
 ## Do Not Add Without Explicit Human Approval
 
 - Runtime dependencies beyond what is needed for the currently approved slice
+- Python packaging or dependency tooling other than `uv` for active MVP implementation work
 - New source integrations outside Claude Code and Codex
 - Cloud services, telemetry backends, or hosted sync
 - Large framework scaffolds or plugin systems
