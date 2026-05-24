@@ -9,7 +9,7 @@ Current MVP direction:
 - normalize them into queryable local data
 - report on sessions, tool usage, duration, git changes, and token usage when available
 
-Architecture is intentionally not finalized. Python, DuckDB, and a lightweight local dashboard are likely directions, but they are not locked in yet.
+Architecture is intentionally not finalized. Python, DuckDB, and a lightweight local dashboard are likely directions, but they are not locked in yet. For Python workflows in this repo, use `uv` for dependency management and command execution.
 
 Initial target sources:
 - Claude Code
@@ -27,3 +27,13 @@ Docs:
 - [Source Adapters](docs/sources/README.md)
 - [Verification](docs/verification/README.md)
 - [Backlog](docs/backlog.md)
+
+## Codex Diff Capture V1
+
+```bash
+uv sync --dev
+
+# simulate post-edit hook capture
+uv run -m logbee_codex_diff_capture.collector --hook-name post-edit --payload '{"session_id":"demo"}'
+uv run -m logbee_codex_diff_capture.cli latest-capture
+```
