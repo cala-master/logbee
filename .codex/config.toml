@@ -1,0 +1,9 @@
+# Do not stop for approval prompts never/on-request
+approval_policy = "never"
+
+# Can work inside current workspace, but not full machine
+sandbox_mode = "workspace-write"
+
+[agents]
+max_threads = 6
+max_depth = 1
